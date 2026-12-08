@@ -1,5 +1,3 @@
-mkdir -p .github/workflows
-cat << 'EOF' > .github/workflows/build.yml
 name: Build Mod
 
 on:
@@ -11,28 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
-      - name: Build mod jar
-        run: ./gradlew remapJar --no-daemon
-
-      - name: Upload mod artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: borya-1.21.1-fabric
-          path: |
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-            !build/libs/*-dev.jar
-          if-no-files-found: error
-EOF
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon
