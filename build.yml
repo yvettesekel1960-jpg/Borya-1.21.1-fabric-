@@ -1,14 +1,8 @@
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew clean build --no-daemon
-          echo "=== BUILD OUTPUT ==="
-          find . -type f -name "*.jar"
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
-        with:
-          name: Borya-Mod
-          path: |
-            **/build/libs/*.jar
-          if-no-files-found: error
+          ./gradlew clean build --no-daemon --stacktrace
+          echo "===== ALL JAR FILES ====="
+          find . -type f -name "*.jar" -print
+          echo "===== BUILD DIRECTORIES ====="
+          find . -type d -name build -print
