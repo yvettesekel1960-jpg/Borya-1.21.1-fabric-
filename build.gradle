@@ -19,7 +19,7 @@ plugins {
                         	mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
                             	modImplementation 'net.fabricmc:fabric-loader:0.16.10'
                                 	modImplementation 'net.fabricmc.fabric-api:fabric-api:0.115.0+1.21.1'
-                                    	modImplementation 'maven.modrinth:playeranimator:2.0.0-alpha1+1.21.1-fabric'
+                                    	modImplementation 'maven.modrinth:player-animation-lib:2.0.0-alpha1+1.21.1-fabric'
                                         }
 
                                         processResources {
